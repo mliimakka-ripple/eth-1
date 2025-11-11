@@ -1,0 +1,29 @@
+{
+  "name": "Ethereum / Foundry Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  
+  "features": {
+    // Install Node.js for frontend/web3 library interaction
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts" 
+    },
+    // Install Rust, a dependency for Foundry
+    "ghcr.io/devcontainers/features/rust:1": {
+      "version": "latest"
+    }
+  },
+
+  "postCreateCommand": "curl -L https://foundry.paradigm.xyz | bash && $HOME/.foundry/bin/foundryup",
+  
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "NomicFoundation.hardhat-solidity",
+        "esbenp.prettier-vscode",
+        "ms-vscode.sublime-keybindings"
+      ]
+    }
+  },
+  
+  "forwardPorts": [8545]
+}
